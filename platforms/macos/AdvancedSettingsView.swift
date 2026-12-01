@@ -6,7 +6,7 @@ import SwiftUI
 struct AdvancedSettingsView: View {
     @ObservedObject var appState: AppState
     @State private var showAddApp = false
-    @State private var logEnabled = FileManager.default.fileExists(atPath: "/tmp/gonhanh_debug.log")
+    @State private var logEnabled = DebugLog.shared.isEnabled
 
     var body: some View {
         ScrollView(showsIndicators: false) {
@@ -59,7 +59,7 @@ struct AdvancedSettingsView: View {
             SettingsRow {
                 VStack(alignment: .leading, spacing: 2) {
                     Text("Debug Log").font(.system(size: 13, weight: .medium))
-                    Text("Ghi log xử lý phím vào /tmp/gonhanh_debug.log")
+                    Text("Ghi phím gõ vào ~/Library/Logs/GoNhanh/debug.log đến khi tắt hoặc thoát")
                         .font(.system(size: 11))
                         .foregroundColor(Color(NSColor.secondaryLabelColor))
                 }

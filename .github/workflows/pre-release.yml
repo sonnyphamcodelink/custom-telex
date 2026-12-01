@@ -171,6 +171,7 @@ jobs:
             echo "Signing with ad-hoc identity..."
             codesign --force --deep --sign - \
               --entitlements GoNhanh.entitlements \
+              --options runtime \
               "$APP"
           fi
 

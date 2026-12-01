@@ -16,6 +16,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_: Notification) {
         // Register default settings before anything else
         registerDefaultSettings()
+        DebugLog.shared.removeLeftover()
 
         NSApp.setActivationPolicy(.accessory)
         // Resolve the current source before MenuBarController starts the engine, so
@@ -28,6 +29,7 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         // Cancel any pending restart-on-close (window may have closed during quit)
         menuBar?.cancelPendingRestart()
         KeyboardHookManager.shared.stop()
+        DebugLog.shared.disable()
         InputSourceObserver.shared.stop()
     }
 

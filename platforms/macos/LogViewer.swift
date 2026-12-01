@@ -11,10 +11,12 @@ struct LogToggleButton: View {
             .toggleStyle(.switch)
             .labelsHidden()
             .onChange(of: isEnabled) { newValue in
-                if newValue {
-                    FileManager.default.createFile(atPath: "/tmp/gonhanh_debug.log", contents: nil)
-                } else {
-                    try? FileManager.default.removeItem(atPath: "/tmp/gonhanh_debug.log")
+                guard newValue else { return DebugLog.shared.disable() }
+                do {
+                    try DebugLog.shared.enable()
+                } catch {
+                    NSLog("Cannot create debug log: %@", error.localizedDescription)
+                    isEnabled = false
                 }
             }
     }
@@ -136,7 +138,7 @@ struct LogViewerSection: View {
     }
 
     private func clearLog() {
-        try? "".write(toFile: "/tmp/gonhanh_debug.log", atomically: true, encoding: .utf8)
+        DebugLog.shared.clear()
         logLines = []
         lastFileSize = 0
     }
@@ -152,7 +154,7 @@ struct LogViewerSection: View {
     }
 
     private func loadLog() {
-        let path = "/tmp/gonhanh_debug.log"
+        let path = DebugLog.shared.fileURL.path
         let attrs = try? FileManager.default.attributesOfItem(atPath: path)
         let size = attrs?[.size] as? UInt64 ?? 0
 

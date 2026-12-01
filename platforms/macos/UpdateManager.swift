@@ -30,6 +30,7 @@ class UpdateManager: NSObject, ObservableObject {
     private var downloadTask: URLSessionDownloadTask?
     private var updateWindow: NSWindow?
     private var backgroundTimer: Timer?
+    private var isInstalling = false
 
     private let checkInterval: TimeInterval = 60 * 60 // 1 hour
     private let dmgKey = "gonhanh.update.dmgPath"
@@ -121,56 +122,50 @@ class UpdateManager: NSObject, ObservableObject {
 
     /// Download update (from popup CTA)
     func downloadUpdate(_ info: UpdateInfo) {
+        // Don't download what can never be verified
+        do {
+            _ = try UpdateVerifier.forRunningApp()
+        } catch {
+            state = .error(error.localizedDescription)
+            return
+        }
         state = .downloading(progress: 0)
         let session = URLSession(configuration: .default, delegate: self, delegateQueue: .main)
         downloadTask = session.downloadTask(with: info.downloadURL)
         downloadTask?.resume()
     }
 
-    /// Mount DMG, copy .app to /Applications, relaunch
+    /// Verify the downloaded app, replace this one, relaunch
     func restartToUpdate() {
-        guard case let .readyToInstall(dmgPath) = state else { return }
+        guard case let .readyToInstall(dmgPath) = state, !isInstalling else { return }
+        isInstalling = true
+        let destination = Bundle.main.bundleURL
 
-        let appName = "GoNhanh"
-        let appBundlePath = Bundle.main.bundlePath
-        let pid = ProcessInfo.processInfo.processIdentifier
+        DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+            let result = Result {
+                let verifier = try UpdateVerifier.forRunningApp()
+                try UpdateInstaller.install(dmg: dmgPath, replacing: destination, verifier: verifier)
+            }
+            DispatchQueue.main.async { self?.finishInstall(result, dmgPath: dmgPath, destination: destination) }
+        }
+    }
 
-        // Shell script: mount DMG silently → copy app → unmount → relaunch
-        let script = """
-        #!/bin/bash
-        DMG="\(dmgPath.path)"
-        MOUNT=$(hdiutil attach "$DMG" -nobrowse -noverify -noautoopen 2>/dev/null | grep '/Volumes/' | awk -F'\t' '{print $NF}')
-        if [ -z "$MOUNT" ]; then exit 1; fi
-        APP="$MOUNT/\(appName).app"
-        if [ ! -d "$APP" ]; then hdiutil detach "$MOUNT" -quiet; exit 1; fi
-        # Wait for app to quit
-        while kill -0 \(pid) 2>/dev/null; do sleep 0.2; done
-        # Copy new app
-        DEST="\(appBundlePath)"
-        rm -rf "$DEST"
-        cp -R "$APP" "$DEST"
-        # Unmount & cleanup
-        hdiutil detach "$MOUNT" -quiet
-        rm -f "$DMG"
-        # Relaunch
-        open "$DEST"
-        """
-
-        let tmpScript = FileManager.default.temporaryDirectory.appendingPathComponent("gonhanh-update.sh")
-        try? script.write(to: tmpScript, atomically: true, encoding: .utf8)
-        try? FileManager.default.setAttributes([.posixPermissions: 0o755], ofItemAtPath: tmpScript.path)
-
-        // Clear pending update state
+    private func finishInstall(_ result: Result<Void, Error>, dmgPath: URL, destination: URL) {
+        isInstalling = false
+        // Keep nothing around: a rejected update must not be offered again
         UserDefaults.standard.removeObject(forKey: dmgKey)
         UserDefaults.standard.removeObject(forKey: versionKey)
+        pendingVersion = ""
+        try? FileManager.default.removeItem(at: dmgPath)
 
-        // Launch script in background and quit
-        let process = Process()
-        process.executableURL = URL(fileURLWithPath: "/bin/bash")
-        process.arguments = [tmpScript.path]
-        try? process.run()
-
-        NSApp.terminate(nil)
+        do {
+            try result.get()
+            try UpdateInstaller.relaunchAfterExit(destination)
+            NSApp.terminate(nil)
+        } catch {
+            state = .error(error.localizedDescription)
+            showUpdateWindow()
+        }
     }
 
     func dismiss() {
@@ -240,6 +235,7 @@ class UpdateManager: NSObject, ObservableObject {
     }
 
     private func downloadSilently(_ info: UpdateInfo) {
+        guard (try? UpdateVerifier.forRunningApp()) != nil else { return }
         let session = URLSession(configuration: .default, delegate: self, delegateQueue: .main)
         downloadTask = session.downloadTask(with: info.downloadURL)
         downloadTask?.resume()
@@ -462,7 +458,7 @@ struct UpdatePopupView: View {
                 .font(.system(size: 40))
                 .foregroundColor(.orange)
 
-            Text("Không thể kiểm tra cập nhật")
+            Text("Không thể cập nhật")
                 .font(.system(size: 14, weight: .medium))
 
             Text(message)

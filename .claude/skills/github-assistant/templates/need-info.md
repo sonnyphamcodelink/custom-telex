@@ -14,9 +14,7 @@ Bạn có thể cung cấp thêm:
 2. [question_2]
 
 **Bật debug log:**
-```bash
-touch /tmp/gonhanh_debug.log && tail -f /tmp/gonhanh_debug.log
-```
+Vào Cài đặt > Nâng cao, bật **Debug Log**. Log chứa phím bạn gõ, đừng gõ mật khẩu khi đang bật.
 
 Gõ lại để tái hiện lỗi, sau đó gửi log giúp mình nhé!
 ```
@@ -37,9 +35,7 @@ Bạn có thể cung cấp thêm:
 2. Lỗi xảy ra ở app nào (Chrome, VS Code, ...)?
 
 **Bật debug log:**
-```bash
-touch /tmp/gonhanh_debug.log && tail -f /tmp/gonhanh_debug.log
-```
+Vào Cài đặt > Nâng cao, bật **Debug Log**. Log chứa phím bạn gõ, đừng gõ mật khẩu khi đang bật.
 
 Gõ lại để tái hiện lỗi, sau đó gửi log giúp mình nhé!
 ```

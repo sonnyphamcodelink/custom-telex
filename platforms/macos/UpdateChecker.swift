@@ -33,7 +33,20 @@ class UpdateChecker {
     /// Use /releases instead of /releases/latest to get highest version, not most recent publish
     private let githubAPIURL = "https://api.github.com/repos/khaphanspace/gonhanh.org/releases"
 
+    private static let downloadHost = "github.com"
+    private static let downloadPathPrefix = "/khaphanspace/gonhanh.org/releases/download/"
+
     private init() {}
+
+    /// Only release assets of the app's own repository, over HTTPS
+    static func isTrustedDownloadURL(_ url: URL) -> Bool {
+        url.scheme == "https"
+            && url.host == downloadHost
+            && url.user == nil
+            && url.port == nil
+            && url.path.hasPrefix(downloadPathPrefix)
+            && !url.pathComponents.contains("..")
+    }
 
     /// Check for updates asynchronously
     func checkForUpdates(completion: @escaping (UpdateCheckResult) -> Void) {
@@ -145,7 +158,8 @@ class UpdateChecker {
                     if let name = asset["name"] as? String,
                        name.lowercased().hasSuffix(".dmg"),
                        let urlString = asset["browser_download_url"] as? String,
-                       let url = URL(string: urlString)
+                       let url = URL(string: urlString),
+                       Self.isTrustedDownloadURL(url)
                     {
                         downloadURL = url
                         break

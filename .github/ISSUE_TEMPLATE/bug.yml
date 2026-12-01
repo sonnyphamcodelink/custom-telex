@@ -98,7 +98,7 @@ body:
     attributes:
       label: Cung cấp debug log
       description: |
-        1. Bật log: `touch /tmp/gonhanh_debug.log && tail -f /tmp/gonhanh_debug.log`
+        1. Bật log: Cài đặt > Nâng cao > Debug Log (log chứa phím bạn gõ, đừng gõ mật khẩu)
         2. Gõ lại từ/cụm từ bị lỗi, copy log paste vào ô dưới
-        3. Xoá log: `rm -f /tmp/gonhanh_debug.log`
+        3. Tắt Debug Log, file log sẽ tự xoá
       placeholder: Paste debug log vào đây...

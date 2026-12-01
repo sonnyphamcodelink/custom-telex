@@ -24,29 +24,24 @@ func axSystemWideBounded() -> AXUIElement {
 
 // MARK: - Debug Logging
 
-/// Debug logging - only active when /tmp/gonhanh_debug.log exists
-/// Enable: touch /tmp/gonhanh_debug.log | Disable: rm /tmp/gonhanh_debug.log
-/// PERFORMANCE: isEnabled cached, @autoclosure defers string formatting until needed
+/// Formats debug messages for DebugLog, which is off unless enabled in Settings.
+/// PERFORMANCE: @autoclosure defers string formatting until needed
 private enum Log {
-    private static let logPath = "/tmp/gonhanh_debug.log"
-    private static var _enabled: Bool?
     private static var perfTimer: Timer?
     private static var keystrokeCount: UInt64 = 0
 
     static var isEnabled: Bool {
-        if let cached = _enabled {
-            return cached
-        }
-        _enabled = FileManager.default.fileExists(atPath: logPath)
-        if _enabled == true {
-            startPerfLogging()
-        }
-        return _enabled!
+        DebugLog.shared.isEnabled
     }
 
-    /// Call to refresh enabled state (e.g., on app activation)
+    /// Start or stop periodic stats to match the enabled state (called on app switch)
     static func refresh() {
-        _enabled = nil
+        guard isEnabled else {
+            perfTimer?.invalidate()
+            perfTimer = nil
+            return
+        }
+        startPerfLogging()
     }
 
     /// Increment keystroke counter (for perf stats)
@@ -55,14 +50,12 @@ private enum Log {
     }
 
     private static func write(_ msg: @autoclosure () -> String) {
-        guard isEnabled, let handle = FileHandle(forWritingAtPath: logPath) else { return }
+        guard isEnabled else { return }
         let now = CFAbsoluteTimeGetCurrent()
         let secs = Int(now) % 86400
         let ms = Int((now - floor(now)) * 1000)
         let ts = String(format: "%02d:%02d:%02d.%03d", secs / 3600, (secs / 60) % 60, secs % 60, ms)
-        handle.seekToEndOfFile()
-        handle.write("[\(ts)] \(msg())\n".data(using: .utf8)!)
-        handle.closeFile()
+        DebugLog.shared.write("[\(ts)] \(msg())")
     }
 
     /// Start periodic performance logging (every 5 min)
@@ -2347,7 +2340,7 @@ class PerAppModeManager {
         spotlightChecked = false
         currentBundleId = bundleId
 
-        Log.refresh() // Re-check debug log file existence on app switch
+        Log.refresh() // Match perf stats to the debug log state
         RustBridge.clearBuffer()
         clearDetectionCache() // Clear injection method cache on app switch
 

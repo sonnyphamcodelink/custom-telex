@@ -272,8 +272,8 @@ class MenuBarController: NSObject, NSWindowDelegate {
         appState.syncShortcutsToEngine()
         PerAppModeManager.shared.start()
 
-        // Background auto-update (check every 1h, download silently)
-        UpdateManager.shared.startBackgroundUpdates()
+        // Background auto-update is intentionally not started in this fork: updates come
+        // from the upstream repository. Manual checks still work.
 
         // Observe update state to sync menu item
         stateObserver = NotificationCenter.default.addObserver(
@@ -403,6 +403,7 @@ class MenuBarController: NSObject, NSWindowDelegate {
     }
 
     private func enableLaunchAtLogin() {
+        guard !UserDefaults.standard.bool(forKey: SettingsKey.launchAtLoginUserDisabled) else { return }
         do {
             try LaunchAtLoginManager.shared.enable()
         } catch {
@@ -558,7 +559,9 @@ class MenuBarController: NSObject, NSWindowDelegate {
         // Use deferred restart: if app is quitting, applicationWillTerminate
         // will cancel this before it runs
         guard AppState.shared.advancedMode,
-              AppState.shared.restartOnClose else { return }
+              AppState.shared.restartOnClose,
+              // A restart would end the debug log session
+              !DebugLog.shared.isEnabled else { return }
         let path = Bundle.main.bundleURL.path
         let work = DispatchWorkItem { [weak self] in
             guard self?.pendingRestart?.isCancelled == false else { return }

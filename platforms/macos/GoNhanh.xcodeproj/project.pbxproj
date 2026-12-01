@@ -27,7 +27,12 @@
 		B1000001000000000000001 /* KeyboardShortcutTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000001 /* KeyboardShortcutTests.swift */; };
 		B1000001000000000000002 /* LaunchAtLoginTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000002 /* LaunchAtLoginTests.swift */; };
 		B1000001000000000000003 /* SoundManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1000002000000000000003 /* SoundManagerTests.swift */; };
+		DBGLOGT01 /* DebugLogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBGLOGT02 /* DebugLogTests.swift */; };
+		UPDVERIFYT01 /* UpdateVerifierTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDVERIFYT02 /* UpdateVerifierTests.swift */; };
 		UPDATECHK001 /* UpdateChecker.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDATECHK002 /* UpdateChecker.swift */; };
+		DBGLOG001 /* DebugLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = DBGLOG002 /* DebugLog.swift */; };
+		UPDINST001 /* UpdateInstaller.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDINST002 /* UpdateInstaller.swift */; };
+		UPDVERIFY001 /* UpdateVerifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = UPDVERIFY002 /* UpdateVerifier.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -60,10 +65,15 @@
 		LOGVWR002 /* LogViewer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogViewer.swift; sourceTree = "<group>"; };
 		APKRSH002 /* AppPickerSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPickerSheet.swift; sourceTree = "<group>"; };
 		UPDATECHK002 /* UpdateChecker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateChecker.swift; sourceTree = "<group>"; };
+		DBGLOG002 /* DebugLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLog.swift; sourceTree = "<group>"; };
+		UPDINST002 /* UpdateInstaller.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateInstaller.swift; sourceTree = "<group>"; };
+		UPDVERIFY002 /* UpdateVerifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateVerifier.swift; sourceTree = "<group>"; };
 		A1000003000000000000001 /* GoNhanh.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = GoNhanh.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B1000002000000000000001 /* KeyboardShortcutTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeyboardShortcutTests.swift; sourceTree = "<group>"; };
 		B1000002000000000000002 /* LaunchAtLoginTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LaunchAtLoginTests.swift; sourceTree = "<group>"; };
 		B1000002000000000000003 /* SoundManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SoundManagerTests.swift; sourceTree = "<group>"; };
+		DBGLOGT02 /* DebugLogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DebugLogTests.swift; sourceTree = "<group>"; };
+		UPDVERIFYT02 /* UpdateVerifierTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UpdateVerifierTests.swift; sourceTree = "<group>"; };
 		B1000003000000000000002 /* GoNhanhTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = GoNhanhTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -97,6 +107,9 @@
 				A1000002000000000000004 /* RustBridge.swift */,
 				A100000200000000000000B /* UpdateManager.swift */,
 				UPDATECHK002 /* UpdateChecker.swift */,
+				DBGLOG002 /* DebugLog.swift */,
+				UPDINST002 /* UpdateInstaller.swift */,
+				UPDVERIFY002 /* UpdateVerifier.swift */,
 				A100000200000000000000D /* LaunchAtLogin.swift */,
 				A100000200000000000000F /* MainSettingsView.swift */,
 				ADVSET002 /* AdvancedSettingsView.swift */,
@@ -128,6 +141,8 @@
 				B1000002000000000000001 /* KeyboardShortcutTests.swift */,
 				B1000002000000000000002 /* LaunchAtLoginTests.swift */,
 				B1000002000000000000003 /* SoundManagerTests.swift */,
+				DBGLOGT02 /* DebugLogTests.swift */,
+				UPDVERIFYT02 /* UpdateVerifierTests.swift */,
 			);
 			path = Tests;
 			sourceTree = "<group>";
@@ -243,6 +258,9 @@
 				A1000001000000000000004 /* RustBridge.swift in Sources */,
 				A100000100000000000000B /* UpdateManager.swift in Sources */,
 				UPDATECHK001 /* UpdateChecker.swift in Sources */,
+				DBGLOG001 /* DebugLog.swift in Sources */,
+				UPDINST001 /* UpdateInstaller.swift in Sources */,
+				UPDVERIFY001 /* UpdateVerifier.swift in Sources */,
 				A100000100000000000000D /* LaunchAtLogin.swift in Sources */,
 				A100000100000000000000F /* MainSettingsView.swift in Sources */,
 				ADVSET001 /* AdvancedSettingsView.swift in Sources */,
@@ -261,6 +279,8 @@
 				B1000001000000000000001 /* KeyboardShortcutTests.swift in Sources */,
 				B1000001000000000000002 /* LaunchAtLoginTests.swift in Sources */,
 				B1000001000000000000003 /* SoundManagerTests.swift in Sources */,
+				DBGLOGT01 /* DebugLogTests.swift in Sources */,
+				UPDVERIFYT01 /* UpdateVerifierTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

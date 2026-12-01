@@ -91,9 +91,8 @@ clean: ## Clean build + settings
 
 .PHONY: watch perf test-22k test-100k test-dict
 watch:
-	@rm -f /tmp/gonhanh_debug.log && touch /tmp/gonhanh_debug.log
-	@echo "📋 Watching /tmp/gonhanh_debug.log (Ctrl+C to stop)"
-	@tail -f /tmp/gonhanh_debug.log
+	@echo "📋 Turn on Debug Log in Settings > Advanced (Ctrl+C to stop)"
+	@tail -F "$(HOME)/Library/Logs/GoNhanh/debug.log"
 
 test-22k: ## Run heavy 22k tests + generate typing orders
 	@cd core && cargo test -- --ignored --nocapture

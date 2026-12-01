@@ -159,8 +159,8 @@ The following files have been updated for Apple Developer support:
 
 | File | Changes |
 |------|---------|
-| `platforms/macos/GoNhanh.entitlements` | Development entitlements (with debug flags) |
-| `platforms/macos/GoNhanh.entitlements.production` | Production entitlements (hardened runtime) |
+| `platforms/macos/GoNhanh.entitlements` | Development entitlements (empty: full hardened runtime) |
+| `platforms/macos/GoNhanh.entitlements.production` | Production entitlements (empty: full hardened runtime) |
 | `scripts/build/macos.sh` | Added `--sign` and `--notarize` options |
 | `.github/workflows/release.yml` | Code signing + notarization pipeline |
 | `.github/workflows/pre-release.yml` | Optional signing for PR builds |

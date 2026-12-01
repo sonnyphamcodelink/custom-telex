@@ -59,6 +59,8 @@ while [[ $# -gt 0 ]]; do
             echo "  APPLE_SIGNING_IDENTITY   Certificate name (e.g., 'Developer ID Application: Name (TEAM_ID)')"
             echo "  APPLE_TEAM_ID            Your Apple Developer Team ID"
             echo ""
+            echo "  DEV_SIGNING_IDENTITY     Identity for development builds (default: ad-hoc)"
+            echo ""
             echo "Environment variables for notarization:"
             echo "  APPLE_ID                 Your Apple ID email"
             echo "  APPLE_APP_PASSWORD       App-specific password from appleid.apple.com"
@@ -222,19 +224,13 @@ if [ -d "GoNhanh.xcodeproj" ]; then
             build/Release/GoNhanh.app
         echo "Signed with Developer ID: $APPLE_SIGNING_IDENTITY"
     else
-        # Use Developer ID cert if available, fallback to ad-hoc
-        DEV_CERT=$(security find-identity -v -p codesigning | grep "Developer ID Application" | head -1 | sed 's/.*"\(.*\)".*/\1/' || echo "")
-        if [ -n "$DEV_CERT" ]; then
-            codesign --force --deep --sign "$DEV_CERT" \
-                --entitlements GoNhanh.entitlements \
-                build/Release/GoNhanh.app
-            echo "Signed with: $DEV_CERT"
-        else
-            codesign --force --deep --sign - \
-                --entitlements GoNhanh.entitlements \
-                build/Release/GoNhanh.app
-            echo "Signed with ad-hoc identity (development only)"
-        fi
+        # Ad-hoc by default. A Keychain identity is used only when asked for explicitly
+        # (a stable identity keeps the Accessibility permission across rebuilds).
+        codesign --force --deep --sign "${DEV_SIGNING_IDENTITY:--}" \
+            --entitlements GoNhanh.entitlements \
+            --options runtime \
+            build/Release/GoNhanh.app
+        echo "Signed with: ${DEV_SIGNING_IDENTITY:-ad-hoc identity (development only)}"
     fi
 
     # Verify signature
@@ -242,22 +238,9 @@ if [ -d "GoNhanh.xcodeproj" ]; then
     codesign -vvv --deep --strict build/Release/GoNhanh.app
     echo "Signature verified!"
 
-    # Grant Accessibility permission (update TCC database with new csreq)
-    BUNDLE_ID=$(/usr/libexec/PlistBuddy -c "Print :CFBundleIdentifier" build/Release/GoNhanh.app/Contents/Info.plist)
-    TCC_DB="/Library/Application Support/com.apple.TCC/TCC.db"
-    NEW_CSREQ=$(codesign -d -r- build/Release/GoNhanh.app 2>&1 | awk -F ' => ' '/designated/{print $2}' | csreq -r- -b /dev/stdout | xxd -p | tr -d '\n' | tr '[:lower:]' '[:upper:]')
-    OLD_CSREQ=$(sqlite3 "$TCC_DB" "SELECT hex(csreq) FROM access WHERE service='kTCCServiceAccessibility' AND client='$BUNDLE_ID'" 2>/dev/null || echo "")
-    if [ "$NEW_CSREQ" != "$OLD_CSREQ" ]; then
-        echo "Updating Accessibility permission..."
-        sudo sqlite3 "$TCC_DB" "
-            DELETE FROM access WHERE service='kTCCServiceAccessibility' AND client='$BUNDLE_ID';
-            INSERT INTO access (service, client, client_type, auth_value, auth_reason, auth_version, csreq, indirect_object_identifier_type, indirect_object_identifier, flags, last_modified)
-            VALUES ('kTCCServiceAccessibility', '$BUNDLE_ID', 0, 2, 4, 1, X'$NEW_CSREQ', 0, 'UNUSED', 0, CAST(strftime('%s','now') AS INTEGER));
-        "
-        echo "✅ Accessibility granted"
-    else
-        echo "✅ Accessibility: already granted"
-    fi
+    # Accessibility must be granted by the user, never by this script
+    echo "If typing does not work, grant Accessibility to GoNhanh in:"
+    echo "  System Settings > Privacy & Security > Accessibility"
 
     # Notarize if requested
     if [ "$NOTARIZE_APP" = true ]; then
@@ -301,7 +284,7 @@ if [ -d "GoNhanh.xcodeproj" ]; then
             echo "Status: Notarized and stapled"
         fi
     else
-        echo "Status: Ad-hoc signed (development only)"
+        echo "Status: Development signed (not for distribution)"
         echo ""
         echo "For distribution, run:"
         echo "  ./build-macos.sh --sign       # Developer ID signing"
