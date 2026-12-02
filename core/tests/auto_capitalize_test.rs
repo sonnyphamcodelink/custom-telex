@@ -11,9 +11,9 @@
 
 mod common;
 use common::telex_auto_capitalize;
-use gonhanh_core::data::keys;
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::data::keys;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 
 // ============================================================
 // BASIC DOT (.) TESTS
@@ -91,7 +91,7 @@ fn enter_basic() {
 
     // Type "hello", press Enter, type "d" (using 'd' to avoid Vietnamese w→ư)
     // We use the engine directly since type_word doesn't handle Enter well
-    use gonhanh_core::data::keys;
+    use telex_core::data::keys;
 
     // Type "xin" (simple word)
     for &key in &[keys::X, keys::I, keys::N] {
@@ -305,7 +305,7 @@ fn delete_partial_no_restore() {
 #[test]
 fn enter_delete_retype_restores_capitalize() {
     // Enter → type letter → delete → retype → should capitalize again
-    use gonhanh_core::data::keys;
+    use telex_core::data::keys;
 
     let mut e = Engine::new();
     e.set_auto_capitalize(true);

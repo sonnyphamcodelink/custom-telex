@@ -15,7 +15,7 @@ enum UpdateInstallError: LocalizedError {
 /// Installs an update from a DMG. The app is copied to a private staging folder and
 /// verified there, so what is checked is exactly what gets installed.
 enum UpdateInstaller {
-    private static let appName = "GoNhanh.app"
+    private static let appName = "CustomTelex.app"
 
     static func install(dmg: URL, replacing destination: URL, verifier: UpdateVerifier) throws {
         let fileManager = FileManager.default

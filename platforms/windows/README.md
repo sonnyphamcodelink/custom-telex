@@ -65,7 +65,7 @@ platforms/windows/
 │   ├── Services/
 │   │   └── SettingsService # Registry-based settings
 │   ├── Native/
-│   │   └── gonhanh_core.dll# Rust core library
+│   │   └── telex_core.dll# Rust core library
 │   └── Resources/
 │       └── Icons/          # App icons
 └── README.md

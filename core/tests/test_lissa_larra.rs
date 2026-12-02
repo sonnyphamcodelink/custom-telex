@@ -1,4 +1,4 @@
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 
 fn char_to_key(c: char) -> u16 {
     match c.to_ascii_lowercase() {
@@ -132,9 +132,9 @@ fn test_lissa_larra() {
 
 #[test]
 fn test_lissa_debug() {
-    use gonhanh_core::data::english_dict;
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::validation;
+    use telex_core::data::english_dict;
+    use telex_core::data::keys;
+    use telex_core::engine::validation;
 
     // Check dictionary status
     println!("=== Dictionary Status ===");

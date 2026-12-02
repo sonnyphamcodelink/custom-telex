@@ -1,7 +1,7 @@
 import SwiftUI
 
 @main
-struct GoNhanhApp: App {
+struct CustomTelexApp: App {
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
 
     var body: some Scene {

@@ -3,7 +3,7 @@
 mod common;
 
 use common::type_word;
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 
 #[test]
 fn telex_uo_circumflex_switch_to_horn_updates_both_vowels() {

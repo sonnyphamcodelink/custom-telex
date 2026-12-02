@@ -7,7 +7,7 @@
 //! - Tone: words with tone markers (s/f/r/x/j) at end
 //! - Vowel: words with vowel patterns (aa/ee/oo/aw/ow/uw/dd)
 
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 use std::fs;
 
 // =============================================================================

@@ -546,7 +546,7 @@ class AppState: ObservableObject {
     }
 
     func exportShortcuts() -> String {
-        var lines = [";Gõ Nhanh - Bảng gõ tắt"]
+        var lines = [";Custom Telex - Bảng gõ tắt"]
         for shortcut in shortcuts where !shortcut.key.isEmpty {
             // Issue #343: Escape newlines in export so format stays one-entry-per-line
             let escapedValue = shortcut.value.replacingOccurrences(of: "\\", with: "\\\\")
@@ -1343,7 +1343,7 @@ struct ShortcutsSheet: View {
         DispatchQueue.main.async { [weak appState] in
             let panel = NSSavePanel()
             panel.title = "Xuất từ viết tắt"
-            panel.nameFieldStringValue = "gonhanh-shortcuts.txt"
+            panel.nameFieldStringValue = "custom-telex-shortcuts.txt"
             panel.allowedContentTypes = [.plainText]
             panel.begin { response in
                 guard response == .OK, let url = panel.url else { return }
@@ -1370,25 +1370,10 @@ struct AboutPageView: View {
                 Text("Phiên bản v\(AppMetadata.version)").font(.system(size: 12)).foregroundColor(Color(NSColor.tertiaryLabelColor))
             }
             HStack(spacing: 12) {
-                AboutLink(icon: "heart.fill", title: "Ủng hộ", url: AppMetadata.sponsorURL, iconColor: .pink)
                 AboutLink(icon: "ant", title: "Báo lỗi", url: AppMetadata.issuesURL)
                 AboutLink(icon: "chevron.left.forwardslash.chevron.right", title: "GitHub", url: AppMetadata.repository)
             }
-            // Launch platform badges
-            HStack(spacing: 8) {
-                PlatformBadge(title: "Unikorn", icon: "star.fill", url: "https://unikorn.vn/p/gonhanh?ref=gonhanh")
-                PlatformBadge(title: "J2TEAM", icon: "bolt.fill", url: "https://launch.j2team.dev/products/go-nhanh?ref=gonhanh")
-            }
             Spacer()
-            HStack(spacing: 4) {
-                Text("Phát triển bởi").foregroundColor(Color(NSColor.tertiaryLabelColor))
-                AuthorLink(name: AppMetadata.author, url: AppMetadata.authorLinkedin)
-                Text("và").foregroundColor(Color(NSColor.tertiaryLabelColor))
-                AuthorLink(name: "Cộng đồng", url: "\(AppMetadata.repository)/blob/main/CONTRIBUTORS.md")
-                Text("với tất cả ❤️").foregroundColor(Color(NSColor.tertiaryLabelColor))
-            }
-            .font(.system(size: 12))
-            .padding(.bottom, 12)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
     }
@@ -1415,51 +1400,6 @@ struct AboutLink: View {
         }
         .buttonStyle(.plain)
         .foregroundColor(Color(NSColor.labelColor))
-        .onHover { hovered = $0 }
-    }
-}
-
-struct AuthorLink: View {
-    let name: String
-    let url: String
-    @State private var hovered = false
-
-    var body: some View {
-        Link(destination: URL(string: url)!) { Text(name).underline(hovered) }
-            .buttonStyle(.plain)
-            .foregroundColor(Color.accentColor)
-            .onHover { hovered = $0 }
-    }
-}
-
-struct PlatformBadge: View {
-    let title: String
-    let icon: String
-    let url: String
-    @Environment(\.colorScheme) private var colorScheme
-    @State private var hovered = false
-
-    var body: some View {
-        Link(destination: URL(string: url)!) {
-            HStack(spacing: 5) {
-                Image(systemName: icon)
-                    .font(.system(size: 10))
-                Text(title)
-                    .font(.system(size: 10, weight: .medium))
-                Image(systemName: "arrowtriangle.up.fill")
-                    .font(.system(size: 6))
-                    .foregroundStyle(.tertiary)
-            }
-            .padding(.horizontal, 10)
-            .padding(.vertical, 6)
-            .background(
-                RoundedRectangle(cornerRadius: 6)
-                    .fill(colorScheme == .dark ? Color.white.opacity(0.06) : Color.black.opacity(0.04))
-            )
-            .opacity(hovered ? 0.7 : 1.0)
-        }
-        .buttonStyle(.plain)
-        .foregroundStyle(.secondary)
         .onHover { hovered = $0 }
     }
 }

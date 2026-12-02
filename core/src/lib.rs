@@ -1,4 +1,4 @@
-//! Gõ Nhanh Vietnamese IME Core
+//! Custom Telex Vietnamese IME Core
 //!
 //! Simple Vietnamese input method engine supporting Telex and VNI.
 //!

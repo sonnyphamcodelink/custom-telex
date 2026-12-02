@@ -124,7 +124,7 @@ extension MyClass: SomeProtocol { }
 ### Accessibility & Permissions
 - **Accessibility Permission**: Required for CGEventTap (keyboard hook)
 - **User Prompt**: Show alert if permission denied on first run
-- **Debug Mode**: Turn on Debug Log in Settings > Advanced, then check `~/Library/Logs/GoNhanh/debug.log`.
+- **Debug Mode**: Turn on Debug Log in Settings > Advanced, then check `~/Library/Logs/CustomTelex/debug.log`.
   It contains keystrokes: log only through `DebugLog`, which is off by default, lasts for the
   current session, and writes an owner-only file. Never log to `/tmp`.
 

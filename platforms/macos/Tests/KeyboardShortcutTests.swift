@@ -1,4 +1,4 @@
-@testable import GoNhanh
+@testable import CustomTelex
 import XCTest
 
 // MARK: - Keyboard Shortcut Tests

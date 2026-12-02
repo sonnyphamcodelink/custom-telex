@@ -4,8 +4,8 @@
 //! the allow_foreign_consonants option is enabled.
 
 mod common;
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 
 /// Helper to run telex tests with foreign consonants enabled
 fn telex_foreign(cases: &[(&str, &str)]) {

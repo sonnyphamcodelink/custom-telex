@@ -11,7 +11,7 @@ pkg_check_modules(Fcitx5Module REQUIRED IMPORTED_TARGET Fcitx5Module)
 
 # Rust core library path
 set(RUST_LIB_DIR "${CMAKE_SOURCE_DIR}/../../core/target/release")
-set(RUST_LIB_NAME "gonhanh_core")
+set(RUST_LIB_NAME "telex_core")
 
 # Check if Rust library exists
 if(NOT EXISTS "${RUST_LIB_DIR}/lib${RUST_LIB_NAME}.so")
@@ -46,7 +46,7 @@ target_link_libraries(gonhanh
 set_target_properties(gonhanh PROPERTIES
     PREFIX ""
     LIBRARY_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}"
-    # Set RPATH so addon can find libgonhanh_core.so
+    # Set RPATH so addon can find libtelex_core.so
     # - $ORIGIN/..         : ~/.local/lib/fcitx5/../ = ~/.local/lib (user-local)
     # - $ORIGIN/../../lib  : /usr/lib/fcitx5/../../lib = /usr/lib (system)
     BUILD_RPATH "$ORIGIN/..;$ORIGIN/../../lib"

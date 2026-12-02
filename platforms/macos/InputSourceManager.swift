@@ -1,7 +1,7 @@
 import Carbon.HIToolbox
 import Foundation
 
-/// Non-Latin language codes that require disabling Gõ Nhanh
+/// Non-Latin language codes that require disabling Custom Telex
 /// These languages use scripts incompatible with Vietnamese input
 private let nonLatinLanguages: Set<String> = [
     // East Asian
@@ -18,7 +18,7 @@ private let nonLatinLanguages: Set<String> = [
     "vi",
 ]
 
-/// Input source IDs that should disable Gõ Nhanh
+/// Input source IDs that should disable Custom Telex
 /// These are Latin-based but not for normal text input (e.g., hex code entry)
 private let blockedInputSourceIds: Set<String> = [
     "com.apple.keylayout.UnicodeHexInput",
@@ -26,7 +26,7 @@ private let blockedInputSourceIds: Set<String> = [
 
 // MARK: - Input Source Observer
 
-/// Observes input source changes and auto-enables/disables Gõ Nhanh
+/// Observes input source changes and auto-enables/disables Custom Telex
 final class InputSourceObserver {
     static let shared = InputSourceObserver()
 
@@ -36,7 +36,7 @@ final class InputSourceObserver {
     /// Current input source display character (for menu icon)
     private(set) var currentDisplayChar: String = "V"
 
-    /// Whether Gõ Nhanh is allowed for current input source
+    /// Whether Custom Telex is allowed for current input source
     private(set) var isAllowedInputSource: Bool = true
 
     private init() {}
@@ -162,7 +162,7 @@ final class InputSourceObserver {
             case "bn": return "অ" // Bengali/Bangla
             case "ta": return "அ" // Tamil
             // Other common
-            case "vi": return "E" // Vietnamese input source = Gõ Nhanh disabled
+            case "vi": return "E" // Vietnamese input source = Custom Telex disabled
             case "ru": return "Р"
             case "ar": return "ع"
             case "he": return "א"

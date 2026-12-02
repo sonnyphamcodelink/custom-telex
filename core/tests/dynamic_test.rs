@@ -4,8 +4,8 @@
 //! Tests modifier order flexibility: same output regardless of typing order.
 
 mod common;
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 
 // =============================================================================
 // VIETNAMESE SYLLABLE COMPONENTS

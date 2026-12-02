@@ -1,8 +1,8 @@
 //! Test Vietnamese 22k word list.
 //! Converts Vietnamese words to Telex input and verifies engine output.
 
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 use std::fs::File;
 use std::io::Write;
 

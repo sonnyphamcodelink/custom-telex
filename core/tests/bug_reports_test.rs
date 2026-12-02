@@ -3,10 +3,10 @@
 
 mod common;
 use common::{telex, telex_auto_restore, vni};
-use gonhanh_core::data::keys;
-use gonhanh_core::engine::shortcut::Shortcut;
-use gonhanh_core::engine::{Action, Engine};
-use gonhanh_core::utils::type_word;
+use telex_core::data::keys;
+use telex_core::engine::shortcut::Shortcut;
+use telex_core::engine::{Action, Engine};
+use telex_core::utils::type_word;
 
 #[test]
 fn bug_bac_kan_hong_kong_telex_orders() {
@@ -296,13 +296,13 @@ fn ddddd_behavior() {
     let mut e = Engine::new();
 
     // Debug step by step
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     let mut screen = String::new();
     let inputs = ['d', 'd', 'd', 'd', 'd'];
 
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -517,7 +517,7 @@ fn bug10_raisse_restore() {
 
 #[test]
 fn bug11_arrow_shortcut() {
-    use gonhanh_core::engine::shortcut::Shortcut;
+    use telex_core::engine::shortcut::Shortcut;
 
     let mut e = Engine::new();
     // Add shortcut "->" → "→"
@@ -535,7 +535,7 @@ fn bug11_arrow_shortcut() {
 
 #[test]
 fn issue128_shortcut_after_delete() {
-    use gonhanh_core::engine::shortcut::Shortcut;
+    use telex_core::engine::shortcut::Shortcut;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -557,9 +557,9 @@ fn issue128_shortcut_after_delete() {
 
 #[test]
 fn issue128_shortcut_after_multiple_deletes() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::shortcut::Shortcut;
-    use gonhanh_core::engine::Action;
+    use telex_core::data::keys;
+    use telex_core::engine::shortcut::Shortcut;
+    use telex_core::engine::Action;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -593,9 +593,9 @@ fn issue128_shortcut_after_multiple_deletes() {
 
 #[test]
 fn issue128_detailed_debug() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::shortcut::Shortcut;
-    use gonhanh_core::engine::Action;
+    use telex_core::data::keys;
+    use telex_core::engine::shortcut::Shortcut;
+    use telex_core::engine::Action;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -656,7 +656,7 @@ fn issue128_detailed_debug() {
 
 #[test]
 fn issue129_shortcut_in_english_mode() {
-    use gonhanh_core::engine::shortcut::Shortcut;
+    use telex_core::engine::shortcut::Shortcut;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -686,7 +686,7 @@ fn issue129_shortcut_in_english_mode() {
 
 #[test]
 fn issue130_multiple_shortcuts() {
-    use gonhanh_core::engine::shortcut::Shortcut;
+    use telex_core::engine::shortcut::Shortcut;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -709,7 +709,7 @@ fn issue130_multiple_shortcuts() {
 
 #[test]
 fn issue130_shortcut_after_word_with_space() {
-    use gonhanh_core::engine::shortcut::Shortcut;
+    use telex_core::engine::shortcut::Shortcut;
 
     let mut e = Engine::new();
     e.shortcuts_mut().add(Shortcut::immediate("->", "→"));
@@ -765,7 +765,7 @@ fn bug145_view_should_not_transform() {
 #[test]
 fn bug_derde_to_de_hoi() {
     // Debug: step by step
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     let mut e = Engine::new();
     e.set_english_auto_restore(true);
@@ -774,7 +774,7 @@ fn bug_derde_to_de_hoi() {
     let inputs = ['d', 'e', 'r', 'd', 'e', ' '];
 
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -849,8 +849,8 @@ fn issue146_tom_s_should_produce_tom_sac() {
 
 #[test]
 fn bug_nesue_to_neu_circumflex() {
-    use gonhanh_core::engine::Action;
-    use gonhanh_core::utils::telex_auto_restore;
+    use telex_core::engine::Action;
+    use telex_core::utils::telex_auto_restore;
 
     // Debug: step by step
     let mut e = Engine::new();
@@ -860,7 +860,7 @@ fn bug_nesue_to_neu_circumflex() {
     let inputs = ['n', 'e', 's', 'u', 'e', ' '];
 
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -895,14 +895,14 @@ fn bug_nesue_to_neu_circumflex() {
 
 #[test]
 fn test_neus_tone_position() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     let mut e = Engine::new();
     let mut screen = String::new();
     let inputs = ['n', 'e', 'u', 's'];
 
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -976,7 +976,7 @@ fn issue162_o2o_should_not_transform_in_telex() {
 // Debug test for VNI o2o
 #[test]
 fn debug_vni_o2o() {
-    use gonhanh_core::data::keys;
+    use telex_core::data::keys;
 
     let mut e = Engine::new();
     e.set_method(1); // VNI
@@ -1105,8 +1105,8 @@ fn issue150_without_control_buffer_continues() {
 
 #[test]
 fn issue159_bracket_as_vowel() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     e.set_bracket_shortcut(true); // Enable feature (default OFF)
@@ -1148,8 +1148,8 @@ fn issue159_bracket_as_vowel() {
 
 #[test]
 fn issue159_bracket_with_marks() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     e.set_bracket_shortcut(true); // Enable feature (default OFF)
@@ -1172,8 +1172,8 @@ fn issue159_bracket_with_marks() {
 
 #[test]
 fn issue159_bracket_disabled() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     // Default is OFF, so bracket should pass through
@@ -1197,8 +1197,8 @@ fn issue159_bracket_disabled() {
 
 #[test]
 fn issue159_bracket_revert() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     e.set_bracket_shortcut(true); // Enable feature (default OFF)
@@ -1249,7 +1249,7 @@ fn issue159_bracket_revert() {
 
 #[test]
 fn issue200_khoang_loses_tone_on_space() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Test without auto_restore
     let mut e = Engine::new();
@@ -1281,7 +1281,7 @@ fn issue200_khoang_loses_tone_on_space() {
 
     println!("\n=== Step-by-step debug ===");
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e3.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -1326,7 +1326,7 @@ fn issue200_khoang_loses_tone_on_space() {
 
 #[test]
 fn issue197_mark_removal_after_backspace() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Test case 1: serv → backspace → ser
     let mut e = Engine::new();
@@ -1336,7 +1336,7 @@ fn issue197_mark_removal_after_backspace() {
 
     // Type "serv" → should become "sẻv"
     for c in ['s', 'e', 'r', 'v'] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1355,7 +1355,7 @@ fn issue197_mark_removal_after_backspace() {
     assert_eq!(screen, "sẻv", "'serv' should produce 'sẻv'");
 
     // Backspace → should be "sẻ"
-    let key = gonhanh_core::utils::char_to_key('<'); // '<' = DELETE
+    let key = telex_core::utils::char_to_key('<'); // '<' = DELETE
     let r = e.on_key(key, false, false);
     if r.action == Action::Send as u8 {
         for _ in 0..r.backspace {
@@ -1368,7 +1368,7 @@ fn issue197_mark_removal_after_backspace() {
     assert_eq!(screen, "sẻ", "After backspace should be 'sẻ'");
 
     // Type "r" → should become "ser" (mark removed)
-    let key = gonhanh_core::utils::char_to_key('r');
+    let key = telex_core::utils::char_to_key('r');
     let r = e.on_key(key, false, false);
     if r.action == Action::Send as u8 {
         for _ in 0..r.backspace {
@@ -1401,7 +1401,7 @@ fn issue197_mark_removal_after_backspace() {
 
 #[test]
 fn issue197_caos_double_s_restore() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Test case 2: caos → s → should restore
     let mut e = Engine::new();
@@ -1411,7 +1411,7 @@ fn issue197_caos_double_s_restore() {
 
     // Type "caos" → should become "cáo"
     for c in ['c', 'a', 'o', 's'] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1430,7 +1430,7 @@ fn issue197_caos_double_s_restore() {
     assert_eq!(screen, "cáo", "'caos' should produce 'cáo'");
 
     // Type another "s" → should restore to "caos"
-    let key = gonhanh_core::utils::char_to_key('s');
+    let key = telex_core::utils::char_to_key('s');
     let r = e.on_key(key, false, false);
     if r.action == Action::Send as u8 {
         for _ in 0..r.backspace {
@@ -1463,8 +1463,8 @@ fn issue197_caos_double_s_restore() {
 
 #[test]
 fn issue159_bracket_continuous_typing() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     e.set_bracket_shortcut(true); // Enable feature (default OFF)
@@ -1543,7 +1543,7 @@ fn issue211_extended_vowel_patterns() {
 
 #[test]
 fn issue230_there_space_duplicates_chars() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Test without auto_restore - "there" transforms to "thể"
     let mut e = Engine::new();
@@ -1575,7 +1575,7 @@ fn issue230_there_space_duplicates_chars() {
 
     println!("\n=== Issue #230 Step-by-step debug ===");
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e3.on_key(key, false, false);
 
         if r.action == Action::Send as u8 {
@@ -1619,7 +1619,7 @@ fn issue230_there_variants() {
 
 #[test]
 fn issue230_debug_revert_difference() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Debug why "caoss" works but "herere" doesn't
 
@@ -1628,7 +1628,7 @@ fn issue230_debug_revert_difference() {
     e1.set_english_auto_restore(true);
     let mut screen1 = String::new();
     for c in ['c', 'a', 'o', 's', 's', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e1.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1660,7 +1660,7 @@ fn issue230_debug_revert_difference() {
     e2.set_english_auto_restore(true);
     let mut screen2 = String::new();
     for c in ['h', 'e', 'r', 'e', 'r', 'e', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e2.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1692,7 +1692,7 @@ fn issue230_debug_revert_difference() {
     e3.set_english_auto_restore(true);
     let mut screen3 = String::new();
     for c in ['l', 'a', 'w', 'w', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e3.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1724,7 +1724,7 @@ fn issue230_debug_revert_difference() {
     e4.set_english_auto_restore(true);
     let mut screen4 = String::new();
     for c in ['t', 'h', 'e', 'r', 'r', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e4.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1759,7 +1759,7 @@ fn issue230_debug_revert_difference() {
     e5.set_english_auto_restore(true);
     let mut screen5 = String::new();
     for c in ['h', 'e', 'r', 'e', 'r', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e5.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1791,7 +1791,7 @@ fn issue230_debug_revert_difference() {
     e6.set_english_auto_restore(true);
     let mut screen6 = String::new();
     for c in ['l', 'i', 's', 't', 's', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e6.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1826,7 +1826,7 @@ fn issue230_debug_revert_difference() {
     e7.set_english_auto_restore(true);
     let mut screen7 = String::new();
     for c in ['m', 'i', 's', 's', ' '] {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let r = e7.on_key(key, false, false);
         if r.action == Action::Send as u8 {
             for _ in 0..r.backspace {
@@ -1856,7 +1856,7 @@ fn issue230_debug_revert_difference() {
 
 #[test]
 fn issue230_therere_exact_input() {
-    use gonhanh_core::engine::Action;
+    use telex_core::engine::Action;
 
     // Exact user input from issue: T-h-e-r-e-r-e (7 chars)
     // User reports: displays "there", then space → "Therere"
@@ -1868,7 +1868,7 @@ fn issue230_therere_exact_input() {
 
     println!("\n=== Issue #230 Exact Input: Therere ===");
     for c in inputs {
-        let key = gonhanh_core::utils::char_to_key(c);
+        let key = telex_core::utils::char_to_key(c);
         let caps = c.is_uppercase();
         let r = e.on_key(key, caps, false);
 
@@ -1923,7 +1923,7 @@ fn issue230_therere_exact_input() {
 
 #[test]
 fn issue230_case_analysis() {
-    use gonhanh_core::utils::type_word;
+    use telex_core::utils::type_word;
 
     // Helper to test with auto_restore enabled
     let test = |input: &str, expected: &str, description: &str| {
@@ -2043,8 +2043,8 @@ fn issue230_case_analysis() {
 
 #[test]
 fn bug_would_backspace_count() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Action;
+    use telex_core::data::keys;
+    use telex_core::engine::Action;
 
     let mut e = Engine::new();
     e.set_english_auto_restore(true);

@@ -81,9 +81,9 @@ cd "$PROJECT_ROOT/core"
 cargo build --release --target x86_64-pc-windows-msvc
 
 mkdir -p "$PROJECT_ROOT/platforms/windows/GoNhanh/Native"
-cp "target/x86_64-pc-windows-msvc/release/gonhanh_core.dll" \
-   "$PROJECT_ROOT/platforms/windows/GoNhanh/Native/gonhanh_core.dll"
-echo "  Output: gonhanh_core.dll"
+cp "target/x86_64-pc-windows-msvc/release/telex_core.dll" \
+   "$PROJECT_ROOT/platforms/windows/GoNhanh/Native/telex_core.dll"
+echo "  Output: telex_core.dll"
 
 # Build WPF app
 echo "[2/3] Building WPF app..."

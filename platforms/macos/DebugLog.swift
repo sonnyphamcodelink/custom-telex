@@ -5,7 +5,7 @@ import Foundation
 /// - the file is freshly created, owner-only, in ~/Library/Logs, and deleted when turned off
 final class DebugLog {
     static let shared = DebugLog(
-        directory: FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/GoNhanh")
+        directory: FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent("Library/Logs/CustomTelex")
     )
 
     let fileURL: URL

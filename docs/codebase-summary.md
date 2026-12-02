@@ -58,7 +58,7 @@ gonhanh.org/
 │   │   ├── UpdateChecker.swift  # GitHub API integration (version checking)
 │   │   ├── AppMetadata.swift    # Shared app constants (version, names)
 │   │   │
-│   │   ├── libgonhanh_core.a    # Compiled universal Rust library (arm64 + x86_64)
+│   │   ├── libtelex_core.a    # Compiled universal Rust library (arm64 + x86_64)
 │   │   ├── GoNhanh.xcodeproj/   # Xcode project + build settings
 │   │   ├── Assets.xcassets/     # App icons (1024×1024 down to 16×16)
 │   │   ├── dmg-resources/       # DMG installer background + resources
@@ -79,7 +79,7 @@ gonhanh.org/
 │   │   │   ├── OnboardingWindow.xaml.cs # Setup wizard
 │   │   │   ├── AboutWindow.xaml.cs      # About dialog
 │   │   │   └── SettingsWindow.xaml.cs   # Preferences window
-│   │   └── libgonhanh_core.dll  # Compiled Rust DLL
+│   │   └── libtelex_core.dll  # Compiled Rust DLL
 │   │
 │   └── linux/                   # Beta: Fcitx5 addon (~500 LOC)
 │       ├── src/
@@ -92,7 +92,7 @@ gonhanh.org/
 │       ├── scripts/
 │       │   ├── build.sh          # CMake build script
 │       │   └── install.sh        # User-local installation script
-│       └── libgonhanh_core.so    # Compiled Rust shared library (x86_64)
+│       └── libtelex_core.so    # Compiled Rust shared library (x86_64)
 │
 ├── scripts/                     # Build automation
 │   ├── build/                  # Build scripts (core.sh, macos.sh, windows.sh)
@@ -397,7 +397,7 @@ RustBridge.swift (macOS)
   └─→ CGEventTap keyboard hook
 
 RustBridge.cs (Windows)
-  ├─→ libgonhanh_core.dll exports
+  ├─→ libtelex_core.dll exports
   └─→ SetWindowsHookEx keyboard hook
 ```
 

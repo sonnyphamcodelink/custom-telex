@@ -65,7 +65,7 @@ Installed files:
 | File | Location |
 |------|----------|
 | Addon library | `~/.local/lib/fcitx5/gonhanh.so` |
-| Rust core | `~/.local/lib/libgonhanh_core.so` |
+| Rust core | `~/.local/lib/libtelex_core.so` |
 | Addon config | `~/.local/share/fcitx5/addon/gonhanh.conf` |
 | Input method config | `~/.local/share/fcitx5/inputmethod/gonhanh.conf` |
 | CLI | `~/.local/bin/gn` |

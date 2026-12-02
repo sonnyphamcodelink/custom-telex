@@ -40,13 +40,13 @@ else
 fi
 
 # Verify library exists
-if [[ ! -f "$RUST_TARGET_DIR/libgonhanh_core.so" ]]; then
-    echo "Error: Rust library not found at $RUST_TARGET_DIR/libgonhanh_core.so"
+if [[ ! -f "$RUST_TARGET_DIR/libtelex_core.so" ]]; then
+    echo "Error: Rust library not found at $RUST_TARGET_DIR/libtelex_core.so"
     echo "Build failed. Check cargo output above."
     exit 1
 fi
 
-echo "Rust core built: $RUST_TARGET_DIR/libgonhanh_core.so"
+echo "Rust core built: $RUST_TARGET_DIR/libtelex_core.so"
 echo ""
 
 # Step 2: Build C++ addon

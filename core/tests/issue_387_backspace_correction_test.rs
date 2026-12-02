@@ -6,9 +6,9 @@
 //   expected: replacement triggered (was: nothing, because Backspace cleared
 //   the internal shortcut_prefix in the disabled-mode handler)
 
-use gonhanh_core::data::keys;
-use gonhanh_core::engine::shortcut::Shortcut;
-use gonhanh_core::engine::Engine;
+use telex_core::data::keys;
+use telex_core::engine::shortcut::Shortcut;
+use telex_core::engine::Engine;
 
 fn setup() -> Engine {
     let mut e = Engine::new();
@@ -18,7 +18,7 @@ fn setup() -> Engine {
     e
 }
 
-fn result_string(r: &gonhanh_core::engine::Result) -> String {
+fn result_string(r: &telex_core::engine::Result) -> String {
     (0..r.count as usize)
         .filter_map(|i| char::from_u32(r.chars[i]))
         .collect()

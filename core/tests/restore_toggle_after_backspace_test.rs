@@ -15,8 +15,8 @@
 //! `<` is mapped to Backspace (DELETE) by the test harness; a literal space is a
 //! Space keystroke.
 
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 
 fn telex(input: &str) -> String {
     let mut e = Engine::new();

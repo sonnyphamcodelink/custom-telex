@@ -4,12 +4,12 @@ using System.Text;
 namespace GoNhanh.Core;
 
 /// <summary>
-/// P/Invoke bridge to Rust core library (gonhanh_core.dll)
+/// P/Invoke bridge to Rust core library (telex_core.dll)
 /// FFI contract matches core/src/lib.rs exports
 /// </summary>
 public static class RustBridge
 {
-    private const string DllName = "gonhanh_core.dll";
+    private const string DllName = "telex_core.dll";
 
     #region Native Imports
 

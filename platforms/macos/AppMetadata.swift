@@ -6,94 +6,52 @@ import Foundation
 // All project metadata in one place for consistency
 
 enum AppMetadata {
-    static let name = "Gõ Nhanh"
+    static let name = "Custom Telex"
 
     /// App Logo - dùng chung cho mọi nơi
     static var logo: NSImage {
         NSImage(named: "AppLogo") ?? NSApp.applicationIconImage ?? NSImage()
     }
 
-    static let displayName = "Gõ Nhanh"
+    static let displayName = "Custom Telex"
     static let tagline = "Bộ gõ tiếng Việt hiệu suất cao"
     static let version = Bundle.main.infoDictionary?["CFBundleShortVersionString"] as? String ?? "1.0.0"
     static let buildNumber = Bundle.main.infoDictionary?["CFBundleVersion"] as? String ?? "1"
 
-    // Author
-    static let author = "Kha Phan"
-    static let authorEmail = "nhatkha1407@gmail.com"
-
     // Links
-    static let website = "https://gonhanh.org"
-    static let repository = "https://github.com/khaphanspace/gonhanh.org"
-    static let issuesURL = "https://github.com/khaphanspace/gonhanh.org/issues"
-    static let sponsorURL = "https://github.com/sponsors/khaphanspace"
-    static let authorLinkedin = "https://www.linkedin.com/in/khaphanspace"
-    static let voteURL = "https://unikorn.vn/p/gonhanh?ref=gonhanh"
-
-    // Legal
-    static let copyright = "Copyright © 2025 \(author). All rights reserved."
-    static let license = "GPL-3.0-or-later"
-
-    /// Tech
-    static let techStack = "Rust + SwiftUI"
-
-    /// Credits for About panel
-    static var credits: String {
-        """
-        \(tagline)
-
-        Tác giả: \(author)
-
-        Made with Rust + SwiftUI
-        """
-    }
-
-    /// Full about text
-    static var aboutText: String {
-        """
-        \(displayName) v\(version)
-
-        \(tagline)
-
-        Tác giả: \(author)
-        Website: \(website)
-        GitHub: \(repository)
-
-        \(copyright)
-        License: \(license)
-        """
-    }
+    static let repository = "https://github.com/sonnyphamcodelink/custom-telex"
+    static let issuesURL = "\(repository)/issues"
 }
 
 // MARK: - Settings Keys (Shared)
 
 enum SettingsKey {
-    static let enabled = "gonhanh.enabled"
-    static let method = "gonhanh.method"
-    static let hasCompletedOnboarding = "gonhanh.onboarding.completed"
-    static let permissionGranted = "gonhanh.permission.granted"
-    static let toggleShortcut = "gonhanh.shortcut.toggle"
-    static let perAppMode = "gonhanh.perAppMode"
-    static let perAppModes = "gonhanh.perAppModes"
-    static let shortcuts = "gonhanh.shortcuts"
-    static let autoWShortcut = "gonhanh.autoWShortcut"
-    static let bracketShortcut = "gonhanh.bracketShortcut"
-    static let restoreShortcutEnabled = "gonhanh.escRestore" // Keep old key for backward compat
-    static let restoreShortcut = "gonhanh.shortcut.restore"
-    static let secondaryToggleShortcut = "gonhanh.shortcut.toggleSecondary"
-    static let secondaryToggleShortcutEnabled = "gonhanh.shortcut.toggleSecondaryEnabled"
-    static let modernTone = "gonhanh.modernTone"
-    static let englishAutoRestore = "gonhanh.englishAutoRestore"
-    static let autoCapitalize = "gonhanh.autoCapitalize"
-    static let autoCapitalizeExcludedApps = "gonhanh.autoCapitalize.excludedApps"
-    static let launchAtLoginUserDisabled = "gonhanh.launchAtLogin.userDisabled"
-    static let soundEnabled = "gonhanh.soundEnabled"
-    static let allowForeignConsonants = "gonhanh.allowForeignConsonants"
-    static let advancedMode = "gonhanh.advancedMode"
-    static let perAppProfiles = "gonhanh.perAppProfiles"
-    static let disablePanelDetection = "gonhanh.disablePanelDetection"
-    static let restartOnClose = "gonhanh.restartOnClose"
-    static let sessionTapMode = "gonhanh.sessionTapMode"
+    static let enabled = "customtelex.enabled"
+    static let method = "customtelex.method"
+    static let hasCompletedOnboarding = "customtelex.onboarding.completed"
+    static let permissionGranted = "customtelex.permission.granted"
+    static let toggleShortcut = "customtelex.shortcut.toggle"
+    static let perAppMode = "customtelex.perAppMode"
+    static let perAppModes = "customtelex.perAppModes"
+    static let shortcuts = "customtelex.shortcuts"
+    static let autoWShortcut = "customtelex.autoWShortcut"
+    static let bracketShortcut = "customtelex.bracketShortcut"
+    static let restoreShortcutEnabled = "customtelex.escRestore" // Keep old key for backward compat
+    static let restoreShortcut = "customtelex.shortcut.restore"
+    static let secondaryToggleShortcut = "customtelex.shortcut.toggleSecondary"
+    static let secondaryToggleShortcutEnabled = "customtelex.shortcut.toggleSecondaryEnabled"
+    static let modernTone = "customtelex.modernTone"
+    static let englishAutoRestore = "customtelex.englishAutoRestore"
+    static let autoCapitalize = "customtelex.autoCapitalize"
+    static let autoCapitalizeExcludedApps = "customtelex.autoCapitalize.excludedApps"
+    static let launchAtLoginUserDisabled = "customtelex.launchAtLogin.userDisabled"
+    static let soundEnabled = "customtelex.soundEnabled"
+    static let allowForeignConsonants = "customtelex.allowForeignConsonants"
+    static let advancedMode = "customtelex.advancedMode"
+    static let perAppProfiles = "customtelex.perAppProfiles"
+    static let disablePanelDetection = "customtelex.disablePanelDetection"
+    static let restartOnClose = "customtelex.restartOnClose"
+    static let sessionTapMode = "customtelex.sessionTapMode"
 }
 
 // MARK: - Keyboard Shortcut Model

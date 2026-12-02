@@ -859,16 +859,16 @@ enum SecureInputPresentation {
     /// user knows which app to leave or quit; falls back to generic guidance otherwise.
     static func warningMessage(holderName: String?) -> String {
         if let name = holderName {
-            return "\(name) đang giữ macOS Secure Input. Rời ô mật khẩu hoặc thoát ứng dụng đó; Gõ Nhanh sẽ tự hoạt động lại."
+            return "\(name) đang giữ macOS Secure Input. Rời ô mật khẩu hoặc thoát ứng dụng đó; Custom Telex sẽ tự hoạt động lại."
         }
-        return "macOS Secure Input đang chặn bộ gõ. Rời ô mật khẩu hoặc ứng dụng đang giữ Secure Input; Gõ Nhanh sẽ tự hoạt động lại."
+        return "macOS Secure Input đang chặn bộ gõ. Rời ô mật khẩu hoặc ứng dụng đang giữ Secure Input; Custom Telex sẽ tự hoạt động lại."
     }
 
     static func tooltip(holderName: String?) -> String {
         if let name = holderName {
-            return "Gõ Nhanh đang tạm dừng vì \(name) giữ macOS Secure Input"
+            return "Custom Telex đang tạm dừng vì \(name) giữ macOS Secure Input"
         }
-        return "Gõ Nhanh đang tạm dừng vì macOS Secure Input"
+        return "Custom Telex đang tạm dừng vì macOS Secure Input"
     }
 }
 
@@ -1156,7 +1156,7 @@ class KeyboardHookManager {
         DispatchQueue.main.async {
             let alert = NSAlert()
             alert.messageText = "Cần quyền Accessibility"
-            alert.informativeText = "Gõ Nhanh cần quyền Accessibility để gõ tiếng Việt.\n\n1. Mở System Settings > Privacy & Security > Accessibility\n2. Bật Gõ Nhanh\n3. Khởi động lại app"
+            alert.informativeText = "Custom Telex cần quyền Accessibility để gõ tiếng Việt.\n\n1. Mở System Settings > Privacy & Security > Accessibility\n2. Bật Custom Telex\n3. Khởi động lại app"
             alert.alertStyle = .warning
             alert.addButton(withTitle: "Mở System Settings")
             alert.addButton(withTitle: "Hủy")
@@ -1923,7 +1923,7 @@ private func detectMethod() -> (InjectionMethod, (UInt32, UInt32, UInt32)) {
 
     // Remote desktop clients - pass through all keys
     // These apps forward physical keystrokes to the remote machine over the network.
-    // GoNhanh's synthetic injections (backspace + Vietnamese char) are NOT forwarded,
+    // CustomTelex's synthetic injections (backspace + Vietnamese char) are NOT forwarded,
     // causing garbled input on the remote. Passthrough lets raw keys reach the remote
     // intact; Vietnamese composition must happen on the remote machine itself.
     let remoteDesktopApps: Set = [

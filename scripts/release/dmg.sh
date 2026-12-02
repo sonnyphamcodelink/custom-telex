@@ -1,5 +1,5 @@
 #!/bin/bash
-# Create beautiful DMG installer for GoNhanh
+# Create beautiful DMG installer for CustomTelex
 # macOS standard style with drag-to-install visual guidance
 
 set -e
@@ -10,8 +10,8 @@ MACOS_DIR="$PROJECT_ROOT/platforms/macos"
 DMG_RESOURCES="$MACOS_DIR/dmg-resources"
 
 # Configuration
-APP_NAME="GoNhanh"
-VOL_NAME="GoNhanh"
+APP_NAME="CustomTelex"
+VOL_NAME="CustomTelex"
 DMG_TEMP="$MACOS_DIR/build/${APP_NAME}_temp.dmg"
 DMG_FINAL="$MACOS_DIR/build/${APP_NAME}.dmg"
 
@@ -23,17 +23,19 @@ APP_X=135
 APP_Y=160
 APPS_X=405
 APPS_Y=160
+LICENSE_X=270
+LICENSE_Y=300
 
 # Check arguments
 APP_PATH="${1:-$MACOS_DIR/build/Release/${APP_NAME}.app}"
 
 if [ ! -d "$APP_PATH" ]; then
     echo "Error: App not found at $APP_PATH"
-    echo "Usage: $0 [path/to/GoNhanh.app]"
+    echo "Usage: $0 [path/to/CustomTelex.app]"
     exit 1
 fi
 
-echo "📦 Creating DMG installer for GoNhanh..."
+echo "📦 Creating DMG installer for CustomTelex..."
 echo "   App: $APP_PATH"
 
 # Clean up any existing DMG
@@ -47,6 +49,9 @@ echo "   Staging directory: $STAGING_DIR"
 
 # Copy app to staging
 cp -R "$APP_PATH" "$STAGING_DIR/"
+
+# The BSD license requires its notice to ship with binary distributions
+cp "$PROJECT_ROOT/LICENSE" "$STAGING_DIR/LICENSE"
 
 # Create Applications symlink
 ln -s /Applications "$STAGING_DIR/Applications"
@@ -117,6 +122,7 @@ tell application "Finder"
         $BACKGROUND_CLAUSE
         set position of item "${APP_NAME}.app" of container window to {$APP_X, $APP_Y}
         set position of item "Applications" of container window to {$APPS_X, $APPS_Y}
+        set position of item "LICENSE" of container window to {$LICENSE_X, $LICENSE_Y}
         close
         open
         update without registering applications

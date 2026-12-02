@@ -12,7 +12,7 @@ make_fixture() {
     local root="$1"
     mkdir -p "$root/lib" "$root/share/fcitx5/addon" "$root/share/fcitx5/inputmethod"
     printf 'addon' > "$root/lib/gonhanh.so"
-    printf 'core' > "$root/lib/libgonhanh_core.so"
+    printf 'core' > "$root/lib/libtelex_core.so"
     cp "$LINUX_DIR/data/gonhanh-addon.conf" "$root/share/fcitx5/addon/gonhanh.conf"
     cp "$LINUX_DIR/data/gonhanh.conf" "$root/share/fcitx5/inputmethod/gonhanh.conf"
     cp "$LINUX_DIR/scripts/install.sh" "$root/install.sh"

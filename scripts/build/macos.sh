@@ -44,7 +44,7 @@ while [[ $# -gt 0 ]]; do
             echo ""
             echo "Options:"
             echo "  --version, -v VERSION  Build with custom version (e.g., 0.9.0 for testing updates)"
-            echo "  --clean                Remove existing GoNhanh app and clear permissions before building"
+            echo "  --clean                Remove existing CustomTelex app and clear permissions before building"
             echo "  --sign, -s             Sign with Developer ID (requires certificate in Keychain)"
             echo "  --notarize, -n         Sign and notarize for distribution (requires Apple ID credentials)"
             echo "  --help                 Show this help message"
@@ -76,39 +76,39 @@ done
 if [ "$CLEAN_INSTALL" = true ]; then
     echo "Cleaning existing installation..."
 
-    # Kill running GoNhanh processes
-    if pgrep -f "GoNhanh" > /dev/null 2>&1; then
-        echo "Stopping running GoNhanh processes..."
-        pkill -f "GoNhanh" 2>/dev/null || true
+    # Kill running CustomTelex processes
+    if pgrep -f "CustomTelex" > /dev/null 2>&1; then
+        echo "Stopping running CustomTelex processes..."
+        pkill -f "CustomTelex" 2>/dev/null || true
         # Wait for process to terminate
         sleep 1
         # Force kill if still running
-        if pgrep -f "GoNhanh" > /dev/null 2>&1; then
-            echo "Force killing GoNhanh..."
-            pkill -9 -f "GoNhanh" 2>/dev/null || true
+        if pgrep -f "CustomTelex" > /dev/null 2>&1; then
+            echo "Force killing CustomTelex..."
+            pkill -9 -f "CustomTelex" 2>/dev/null || true
             sleep 1
         fi
-        echo "GoNhanh processes stopped."
+        echo "CustomTelex processes stopped."
     else
-        echo "No running GoNhanh process found."
+        echo "No running CustomTelex process found."
     fi
 
     # Remove from /Applications (requires sudo)
-    if [ -d "/Applications/GoNhanh.app" ]; then
-        echo "Removing /Applications/GoNhanh.app (requires sudo)..."
-        sudo rm -rf "/Applications/GoNhanh.app"
+    if [ -d "/Applications/CustomTelex.app" ]; then
+        echo "Removing /Applications/CustomTelex.app (requires sudo)..."
+        sudo rm -rf "/Applications/CustomTelex.app"
     fi
 
     # Remove from Input Methods
-    if [ -d "$HOME/Library/Input Methods/GoNhanh.app" ]; then
-        echo "Removing ~/Library/Input Methods/GoNhanh.app..."
-        rm -rf "$HOME/Library/Input Methods/GoNhanh.app"
+    if [ -d "$HOME/Library/Input Methods/CustomTelex.app" ]; then
+        echo "Removing ~/Library/Input Methods/CustomTelex.app..."
+        rm -rf "$HOME/Library/Input Methods/CustomTelex.app"
     fi
 
     # Clear TCC database (Accessibility permissions) - requires Full Disk Access or SIP disabled
     echo "Note: To fully reset Accessibility permissions, go to:"
     echo "  System Settings > Privacy & Security > Accessibility"
-    echo "  Remove GoNhanh from the list manually"
+    echo "  Remove CustomTelex from the list manually"
     echo ""
 
     # Clear input source registration
@@ -119,14 +119,14 @@ if [ "$CLEAN_INSTALL" = true ]; then
     echo ""
 fi
 
-# Always kill running GoNhanh before build (even without --clean)
-if pgrep -x "GoNhanh" > /dev/null 2>&1; then
-    echo "Stopping running GoNhanh..."
-    pkill -x "GoNhanh" 2>/dev/null || true
+# Always kill running CustomTelex before build (even without --clean)
+if pgrep -x "CustomTelex" > /dev/null 2>&1; then
+    echo "Stopping running CustomTelex..."
+    pkill -x "CustomTelex" 2>/dev/null || true
     sleep 0.5
     # Force kill if still running
-    if pgrep -x "GoNhanh" > /dev/null 2>&1; then
-        pkill -9 -x "GoNhanh" 2>/dev/null || true
+    if pgrep -x "CustomTelex" > /dev/null 2>&1; then
+        pkill -9 -x "CustomTelex" 2>/dev/null || true
         sleep 0.5
     fi
 fi
@@ -180,12 +180,12 @@ fi
 # Build macOS app with xcodebuild
 cd "$(dirname "$0")/../../platforms/macos"
 
-if [ -d "GoNhanh.xcodeproj" ]; then
+if [ -d "CustomTelex.xcodeproj" ]; then
     echo "Building with Xcode..."
 
     if [ "$SIGN_APP" = true ]; then
         echo "Building with Developer ID signing..."
-        xcodebuild -scheme GoNhanh \
+        xcodebuild -scheme CustomTelex \
             -configuration Release \
             -destination 'platform=macOS,arch=arm64' \
             -destination 'platform=macOS,arch=x86_64' \
@@ -199,7 +199,7 @@ if [ -d "GoNhanh.xcodeproj" ]; then
             2>&1 | grep -v "Using the first of multiple matching destinations"
     else
         echo "Building with ad-hoc signing (development)..."
-        xcodebuild -scheme GoNhanh \
+        xcodebuild -scheme CustomTelex \
             -configuration Release \
             -destination 'platform=macOS,arch=arm64' \
             -destination 'platform=macOS,arch=x86_64' \
@@ -212,34 +212,34 @@ if [ -d "GoNhanh.xcodeproj" ]; then
     # Copy app from DerivedData to local build directory
     echo "Copying app to build directory..."
     mkdir -p build/Release
-    cp -R "build/DerivedData/Build/Products/Release/GoNhanh.app" build/Release/
+    cp -R "build/DerivedData/Build/Products/Release/CustomTelex.app" build/Release/
 
     # Sign app with entitlements
     echo "Signing app with entitlements..."
     if [ "$SIGN_APP" = true ]; then
         codesign --force --deep --sign "$APPLE_SIGNING_IDENTITY" \
-            --entitlements GoNhanh.entitlements.production \
+            --entitlements CustomTelex.entitlements.production \
             --options runtime \
             --timestamp \
-            build/Release/GoNhanh.app
+            build/Release/CustomTelex.app
         echo "Signed with Developer ID: $APPLE_SIGNING_IDENTITY"
     else
         # Ad-hoc by default. A Keychain identity is used only when asked for explicitly
         # (a stable identity keeps the Accessibility permission across rebuilds).
         codesign --force --deep --sign "${DEV_SIGNING_IDENTITY:--}" \
-            --entitlements GoNhanh.entitlements \
+            --entitlements CustomTelex.entitlements \
             --options runtime \
-            build/Release/GoNhanh.app
+            build/Release/CustomTelex.app
         echo "Signed with: ${DEV_SIGNING_IDENTITY:-ad-hoc identity (development only)}"
     fi
 
     # Verify signature
     echo "Verifying signature..."
-    codesign -vvv --deep --strict build/Release/GoNhanh.app
+    codesign -vvv --deep --strict build/Release/CustomTelex.app
     echo "Signature verified!"
 
     # Accessibility must be granted by the user, never by this script
-    echo "If typing does not work, grant Accessibility to GoNhanh in:"
+    echo "If typing does not work, grant Accessibility to CustomTelex in:"
     echo "  System Settings > Privacy & Security > Accessibility"
 
     # Notarize if requested
@@ -249,11 +249,11 @@ if [ -d "GoNhanh.xcodeproj" ]; then
 
         # Create ZIP for notarization
         echo "Creating ZIP for notarization..."
-        ditto -c -k --keepParent build/Release/GoNhanh.app build/Release/GoNhanh-notarize.zip
+        ditto -c -k --keepParent build/Release/CustomTelex.app build/Release/CustomTelex-notarize.zip
 
         # Submit for notarization
         echo "Submitting to Apple for notarization (this may take a few minutes)..."
-        xcrun notarytool submit build/Release/GoNhanh-notarize.zip \
+        xcrun notarytool submit build/Release/CustomTelex-notarize.zip \
             --apple-id "$APPLE_ID" \
             --password "$APPLE_APP_PASSWORD" \
             --team-id "$APPLE_TEAM_ID" \
@@ -262,21 +262,21 @@ if [ -d "GoNhanh.xcodeproj" ]; then
 
         # Staple the notarization ticket
         echo "Stapling notarization ticket..."
-        xcrun stapler staple build/Release/GoNhanh.app
+        xcrun stapler staple build/Release/CustomTelex.app
 
         # Verify notarization
         echo "Verifying notarization..."
-        spctl -a -vvv -t install build/Release/GoNhanh.app
+        spctl -a -vvv -t install build/Release/CustomTelex.app
 
         # Cleanup
-        rm -f build/Release/GoNhanh-notarize.zip
+        rm -f build/Release/CustomTelex-notarize.zip
 
         echo "Notarization completed!"
     fi
 
     echo ""
     echo "macOS app built successfully!"
-    echo "App: platforms/macos/build/Release/GoNhanh.app"
+    echo "App: platforms/macos/build/Release/CustomTelex.app"
 
     if [ "$SIGN_APP" = true ]; then
         echo "Status: Signed with Developer ID"
@@ -296,8 +296,8 @@ else
     echo "Steps:"
     echo "  1. Open Xcode"
     echo "  2. Create new macOS App project"
-    echo "  3. Name: GoNhanh"
+    echo "  3. Name: CustomTelex"
     echo "  4. Location: platforms/macos/"
-    echo "  5. Add Swift files from GoNhanh/ folder"
-    echo "  6. Link libgonhanh_core.a in Build Phases"
+    echo "  5. Add Swift files from CustomTelex/ folder"
+    echo "  6. Link libtelex_core.a in Build Phases"
 fi

@@ -2,8 +2,8 @@
 
 mod common;
 use common::{assert_action, assert_passthrough, telex, type_word};
-use gonhanh_core::data::keys;
-use gonhanh_core::engine::{Action, Engine};
+use telex_core::data::keys;
+use telex_core::engine::{Action, Engine};
 
 // ============================================================
 // ENGINE STATE: Enable/Disable
@@ -820,7 +820,7 @@ fn telex_shift_not_affected() {
 // SHORTCUT TESTS
 // ============================================================
 
-use gonhanh_core::engine::shortcut::Shortcut;
+use telex_core::engine::shortcut::Shortcut;
 
 #[test]
 fn shortcut_triggers_on_space() {
@@ -2443,7 +2443,7 @@ fn backspace_after_space_uppercase_then_lowercase() {
 
 /// Helper: simulate typing on existing screen text after restore_word
 fn restore_and_type(e: &mut Engine, initial: &str, input: &str) -> String {
-    use gonhanh_core::utils::char_to_key;
+    use telex_core::utils::char_to_key;
 
     // Start with screen showing initial word
     let mut screen: String = initial.into();
@@ -2571,7 +2571,7 @@ fn restore_word_then_extend() {
 /// The key fix: "uw" → "ư" transformation now works after restore
 #[test]
 fn restore_word_non_vietnamese_then_type_new() {
-    use gonhanh_core::utils::char_to_key;
+    use telex_core::utils::char_to_key;
 
     let mut e = Engine::new();
     // Restore non-Vietnamese word "shortcuts"
@@ -2612,7 +2612,7 @@ fn restore_word_non_vietnamese_then_type_new() {
 /// Bug fix: typing 'u' after "shortcuts" should clear buffer, then "uw" → "ư"
 #[test]
 fn restore_word_ascii_then_vowel() {
-    use gonhanh_core::utils::char_to_key;
+    use telex_core::utils::char_to_key;
     let mut e = Engine::new();
     e.restore_word("shortcuts");
 
@@ -2714,9 +2714,9 @@ fn oiw_vs_owi_order() {
 // Debug test for oiw
 #[test]
 fn test_debug_oiw() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::validation::is_valid;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::validation::is_valid;
+    use telex_core::engine::Engine;
 
     // First check if "oi" is considered valid Vietnamese
     let oi_keys = vec![keys::O, keys::I];
@@ -2832,8 +2832,8 @@ fn test_nafo_vs_naof() {
 // Debug test for rieneg - circumflex modifier order
 #[test]
 fn test_debug_rieneg() {
-    use gonhanh_core::data::keys;
-    use gonhanh_core::engine::Engine;
+    use telex_core::data::keys;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     let mut screen = String::new();

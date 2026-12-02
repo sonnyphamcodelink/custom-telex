@@ -13,7 +13,7 @@
     <key>CFBundleName</key>
     <string>$(PRODUCT_NAME)</string>
     <key>CFBundleDisplayName</key>
-    <string>GoNhanh</string>
+    <string>Custom Telex</string>
     <key>CFBundlePackageType</key>
     <string>$(PRODUCT_BUNDLE_PACKAGE_TYPE)</string>
     <key>CFBundleShortVersionString</key>
@@ -25,10 +25,10 @@
     <key>LSUIElement</key>
     <true/>
     <key>NSHumanReadableCopyright</key>
-    <string>Copyright © 2025 Kha Phan. All rights reserved.</string>
+    <string>BSD-3-Clause License</string>
     <key>NSPrincipalClass</key>
     <string>NSApplication</string>
     <key>NSAppleEventsUsageDescription</key>
-    <string>Gõ Nhanh needs access to send keyboard events for Vietnamese input.</string>
+    <string>Custom Telex needs access to send keyboard events for Vietnamese input.</string>
 </dict>
 </plist>

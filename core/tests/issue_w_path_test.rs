@@ -6,7 +6,7 @@
 mod common;
 
 use common::type_word;
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 
 #[test]
 fn telex_double_w_before_slash_should_leave_one_w() {

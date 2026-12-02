@@ -12,7 +12,7 @@
 //! - Invalid vowel patterns: ou, yo
 //! - Invalid final clusters: T+R, P+R, C+R patterns
 
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 
 fn assert_no_transform(words: &[&str]) {
     let mut telex = Engine::new();

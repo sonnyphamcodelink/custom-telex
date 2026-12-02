@@ -2,7 +2,7 @@
 
 mod common;
 use common::{telex, telex_auto_restore, vni};
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 
 // ============================================================
 // SYLLABLE PARSING TESTS
@@ -766,7 +766,7 @@ fn delayed_circumflex_auto_restore_space() {
     // V+C+V circumflex patterns with stop consonant finals (t/c/p) WITHOUT mark
     // are almost never real Vietnamese words → restore to English
     // Compare: "tốt" (with sắc) is Vietnamese, but "tôt" (no mark) is not
-    use gonhanh_core::utils::type_word;
+    use telex_core::utils::type_word;
 
     let cases = [
         ("toto ", "toto "),  // tôt (no mark) is NOT real VI → restore to English
@@ -790,7 +790,7 @@ fn delayed_circumflex_auto_restore_space() {
 #[test]
 fn delayed_circumflex_valid_vietnamese_stays() {
     // Valid Vietnamese with marks should NOT be restored
-    use gonhanh_core::utils::type_word;
+    use telex_core::utils::type_word;
 
     let cases = [
         ("dausa ", "dấu "), // Valid: dấu (mark typed)
@@ -820,7 +820,7 @@ fn delayed_circumflex_valid_vietnamese_stays() {
 fn delayed_circumflex_punctuation_restore() {
     // Punctuation marks trigger auto-restore for INVALID Vietnamese
     // V+C+V circumflex with stop consonant (t/c/p) without mark → restore to English
-    use gonhanh_core::utils::type_word;
+    use telex_core::utils::type_word;
 
     let cases = [
         ("toto,", "toto,"), // tôt (no mark) is NOT real VI → restore to English
@@ -851,7 +851,7 @@ fn delayed_circumflex_no_false_positives() {
     // Words that should NOT get circumflex
     // - Words where target vowel already has a mark
     // - Words with invalid diphthong patterns
-    use gonhanh_core::utils::type_word;
+    use telex_core::utils::type_word;
 
     // "expect" = e-x-p-e-c-t: 'x' applies ngã to 'e', second 'e' should NOT trigger circumflex
     let mut e1 = Engine::new();
@@ -1342,8 +1342,8 @@ fn vietnamese_first_ten() {
 
 #[test]
 fn debug_moscow() {
-    use gonhanh_core::engine::Engine;
-    use gonhanh_core::utils::type_word;
+    use telex_core::engine::Engine;
+    use telex_core::utils::type_word;
 
     let mut e = Engine::new();
     e.set_english_auto_restore(true);
@@ -1353,7 +1353,7 @@ fn debug_moscow() {
 
 #[test]
 fn debug_writer() {
-    use gonhanh_core::engine::Engine;
+    use telex_core::engine::Engine;
 
     let mut e = Engine::new();
     e.set_english_auto_restore(true);

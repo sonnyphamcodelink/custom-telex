@@ -2,8 +2,8 @@
 //! Verifies that when feature is OFF, NO auto-restore happens
 //! and when ON, all auto-restore patterns work correctly.
 
-use gonhanh_core::engine::Engine;
-use gonhanh_core::utils::type_word;
+use telex_core::engine::Engine;
+use telex_core::utils::type_word;
 
 // =============================================================================
 // HELPER FUNCTIONS

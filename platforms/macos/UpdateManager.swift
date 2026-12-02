@@ -3,7 +3,7 @@ import Foundation
 import SwiftUI
 
 extension Notification.Name {
-    static let updateStateChanged = Notification.Name("gonhanh.updateStateChanged")
+    static let updateStateChanged = Notification.Name("customtelex.updateStateChanged")
 }
 
 // MARK: - Update State
@@ -33,8 +33,8 @@ class UpdateManager: NSObject, ObservableObject {
     private var isInstalling = false
 
     private let checkInterval: TimeInterval = 60 * 60 // 1 hour
-    private let dmgKey = "gonhanh.update.dmgPath"
-    private let versionKey = "gonhanh.update.pendingVersion"
+    private let dmgKey = "customtelex.update.dmgPath"
+    private let versionKey = "customtelex.update.pendingVersion"
 
     override private init() {
         super.init()
@@ -254,7 +254,7 @@ class UpdateManager: NSObject, ObservableObject {
 extension UpdateManager: URLSessionDownloadDelegate {
     func urlSession(_: URLSession, downloadTask _: URLSessionDownloadTask, didFinishDownloadingTo location: URL) {
         let cachesURL = FileManager.default.urls(for: .cachesDirectory, in: .userDomainMask).first!
-        let destinationURL = cachesURL.appendingPathComponent("GoNhanh-update.dmg")
+        let destinationURL = cachesURL.appendingPathComponent("CustomTelex-update.dmg")
 
         do {
             try? FileManager.default.removeItem(at: destinationURL)

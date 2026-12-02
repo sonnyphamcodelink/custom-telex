@@ -146,7 +146,7 @@ remove_shell_profile_block() {
 }
 
 uninstall() {
-    rm -f "$PREFIX/lib/fcitx5/gonhanh.so" "$PREFIX/lib/libgonhanh_core.so"
+    rm -f "$PREFIX/lib/fcitx5/gonhanh.so" "$PREFIX/lib/libtelex_core.so"
     rm -f "$PREFIX/share/fcitx5/addon/gonhanh.conf"
     rm -f "$PREFIX/share/fcitx5/inputmethod/gonhanh.conf"
     rm -f "$PREFIX/bin/gn"
@@ -170,11 +170,11 @@ resolve_sources() {
         CLI_SOURCE="$SOURCE_ROOT/scripts/gonhanh-cli.sh"
     fi
 
-    RUST_LIBRARY="$LIB_DIR/libgonhanh_core.so"
+    RUST_LIBRARY="$LIB_DIR/libtelex_core.so"
     if [[ ! -f "$RUST_LIBRARY" ]]; then
         for candidate in \
-            "$SOURCE_ROOT/../../core/target/release/libgonhanh_core.so" \
-            "$SOURCE_ROOT/../../core/target/debug/libgonhanh_core.so"; do
+            "$SOURCE_ROOT/../../core/target/release/libtelex_core.so" \
+            "$SOURCE_ROOT/../../core/target/debug/libtelex_core.so"; do
             if [[ -f "$candidate" ]]; then
                 RUST_LIBRARY="$candidate"
                 break
@@ -183,7 +183,7 @@ resolve_sources() {
     fi
 
     [[ -f "$LIB_DIR/gonhanh.so" ]] || fail "Không tìm thấy gonhanh.so"
-    [[ -f "$RUST_LIBRARY" ]] || fail "Không tìm thấy libgonhanh_core.so"
+    [[ -f "$RUST_LIBRARY" ]] || fail "Không tìm thấy libtelex_core.so"
     [[ -f "$CLI_SOURCE" ]] || fail "Không tìm thấy gonhanh-cli.sh"
 }
 
@@ -202,7 +202,7 @@ install_files() {
     mkdir -p "$PREFIX/lib/fcitx5" "$PREFIX/share/fcitx5/addon"
     mkdir -p "$PREFIX/share/fcitx5/inputmethod" "$PREFIX/bin" "$STATE_DIR"
     install -m 0755 "$LIB_DIR/gonhanh.so" "$PREFIX/lib/fcitx5/gonhanh.so"
-    install -m 0755 "$RUST_LIBRARY" "$PREFIX/lib/libgonhanh_core.so"
+    install -m 0755 "$RUST_LIBRARY" "$PREFIX/lib/libtelex_core.so"
     install -m 0644 "$addon_config" "$PREFIX/share/fcitx5/addon/gonhanh.conf"
     install -m 0644 "$input_method_config" "$PREFIX/share/fcitx5/inputmethod/gonhanh.conf"
     install -m 0755 "$CLI_SOURCE" "$PREFIX/bin/gn"

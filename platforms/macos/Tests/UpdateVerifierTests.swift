@@ -1,4 +1,4 @@
-@testable import GoNhanh
+@testable import CustomTelex
 import XCTest
 
 final class UpdateVerifierTests: XCTestCase {
@@ -17,10 +17,10 @@ final class UpdateVerifierTests: XCTestCase {
     // MARK: - Requirement
 
     func testRequirementPinsBundleAndTeam() throws {
-        let text = try UpdateVerifier.requirementText(bundleID: "org.gonhanh.GoNhanh", teamID: "ABCDE12345")
+        let text = try UpdateVerifier.requirementText(bundleID: "io.github.sonnyphamcodelink.CustomTelex", teamID: "ABCDE12345")
 
         XCTAssertTrue(text.contains("anchor apple generic"))
-        XCTAssertTrue(text.contains("identifier \"org.gonhanh.GoNhanh\""))
+        XCTAssertTrue(text.contains("identifier \"io.github.sonnyphamcodelink.CustomTelex\""))
         XCTAssertTrue(text.contains("certificate leaf[subject.OU] = \"ABCDE12345\""))
     }
 
@@ -39,11 +39,11 @@ final class UpdateVerifierTests: XCTestCase {
     }
 
     func testRejectsUnsignedApp() throws {
-        let app = tempDir.appendingPathComponent("GoNhanh.app")
+        let app = tempDir.appendingPathComponent("CustomTelex.app")
         try FileManager.default.createDirectory(
             at: app.appendingPathComponent("Contents/MacOS"), withIntermediateDirectories: true
         )
-        let verifier = UpdateVerifier(bundleID: "org.gonhanh.GoNhanh", teamID: "ABCDE12345", currentVersion: "0.0.1")
+        let verifier = UpdateVerifier(bundleID: "io.github.sonnyphamcodelink.CustomTelex", teamID: "ABCDE12345", currentVersion: "0.0.1")
 
         assertInvalidSignature(try verifier.verify(appAt: app))
     }
@@ -75,15 +75,15 @@ final class UpdateVerifierTests: XCTestCase {
     // MARK: - Download URL
 
     func testOnlyTrustsReleaseAssetsOfTheRepository() throws {
-        let good = "https://github.com/khaphanspace/gonhanh.org/releases/download/v1.0.0/GoNhanh.dmg"
+        let good = "https://github.com/sonnyphamcodelink/custom-telex/releases/download/v1.0.0/CustomTelex.dmg"
         let bad = [
-            "http://github.com/khaphanspace/gonhanh.org/releases/download/v1/GoNhanh.dmg",
-            "https://github.com.evil.example/khaphanspace/gonhanh.org/releases/download/v1/a.dmg",
-            "https://evil.example/khaphanspace/gonhanh.org/releases/download/v1/a.dmg",
-            "https://github.com/evil/gonhanh.org/releases/download/v1/a.dmg",
-            "https://github.com/khaphanspace/gonhanh.org/releases/download/../../../../evil/a.dmg",
-            "https://user@github.com/khaphanspace/gonhanh.org/releases/download/v1/a.dmg",
-            "file:///khaphanspace/gonhanh.org/releases/download/v1/a.dmg",
+            "http://github.com/sonnyphamcodelink/custom-telex/releases/download/v1/CustomTelex.dmg",
+            "https://github.com.evil.example/sonnyphamcodelink/custom-telex/releases/download/v1/a.dmg",
+            "https://evil.example/sonnyphamcodelink/custom-telex/releases/download/v1/a.dmg",
+            "https://github.com/evil/custom-telex/releases/download/v1/a.dmg",
+            "https://github.com/sonnyphamcodelink/custom-telex/releases/download/../../../../evil/a.dmg",
+            "https://user@github.com/sonnyphamcodelink/custom-telex/releases/download/v1/a.dmg",
+            "file:///sonnyphamcodelink/custom-telex/releases/download/v1/a.dmg",
         ]
 
         XCTAssertTrue(try UpdateChecker.isTrustedDownloadURL(XCTUnwrap(URL(string: good))))

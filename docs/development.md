@@ -130,10 +130,10 @@ Runs: `cd core && cargo test --release`
 
 ```bash
 make core        # Build Rust core library only
-                 # Output: platforms/macos/libgonhanh_core.a (universal: arm64+x86_64)
+                 # Output: platforms/macos/libtelex_core.a (universal: arm64+x86_64)
 
 make macos       # Build macOS SwiftUI app only
-                 # Requires libgonhanh_core.a to exist
+                 # Requires libtelex_core.a to exist
                  # Output: platforms/macos/build/Release/GoNhanh.app
 
 make build       # Full build: test → core → macos
@@ -293,10 +293,10 @@ mod tests {
 make core
 
 # Output location
-ls -la platforms/macos/libgonhanh_core.a
+ls -la platforms/macos/libtelex_core.a
 
 # Verify it's universal (arm64 + x86_64)
-lipo -info platforms/macos/libgonhanh_core.a
+lipo -info platforms/macos/libtelex_core.a
 # Output: Architectures in the fat file are: x86_64 arm64
 ```
 
@@ -414,8 +414,8 @@ tccutil reset Accessibility
 make core
 
 # Verify file exists and is readable
-ls -la platforms/macos/libgonhanh_core.a
-file platforms/macos/libgonhanh_core.a
+ls -la platforms/macos/libtelex_core.a
+file platforms/macos/libtelex_core.a
 ```
 
 **"Test failures after Rust update"**
@@ -487,7 +487,7 @@ chore: update dependencies
 
 | Problem                                        | Solution                                                   |
 | ---------------------------------------------- | ---------------------------------------------------------- |
-| "No such file or directory: libgonhanh_core.a" | Run `make core` first                                      |
+| "No such file or directory: libtelex_core.a" | Run `make core` first                                      |
 | "Failed to find Xcode"                         | Install Xcode from App Store, run `xcode-select --install` |
 | "Rust target not found"                        | Run `make setup` to install targets                        |
 | "Permission denied" on scripts                 | Run `chmod +x scripts/**/*.sh`                             |

@@ -16,7 +16,7 @@
 //!
 //! Run with: cargo test --test english_telex_patterns_test -- --nocapture
 
-use gonhanh_core::engine::Engine;
+use telex_core::engine::Engine;
 use std::fs;
 
 // =============================================================================

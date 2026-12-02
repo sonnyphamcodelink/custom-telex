@@ -7,7 +7,7 @@ ROOT_DIR="$(dirname "$(dirname "$LINUX_DIR")")"
 VERSION="${1:-dev}"
 OUTPUT="${2:-$LINUX_DIR/gonhanh-linux.tar.gz}"
 ADDON_LIBRARY="${GONHANH_ADDON_LIBRARY:-$LINUX_DIR/build/gonhanh.so}"
-CORE_LIBRARY="${GONHANH_CORE_LIBRARY:-$ROOT_DIR/core/target/release/libgonhanh_core.so}"
+CORE_LIBRARY="${GONHANH_CORE_LIBRARY:-$ROOT_DIR/core/target/release/libtelex_core.so}"
 STAGING="$(mktemp -d)"
 PACKAGE="$STAGING/gonhanh-linux"
 trap 'rm -rf "$STAGING"' EXIT
@@ -26,7 +26,7 @@ require_file "$SCRIPT_DIR/gonhanh-cli.sh"
 mkdir -p "$PACKAGE/lib" "$PACKAGE/share/fcitx5/addon"
 mkdir -p "$PACKAGE/share/fcitx5/inputmethod"
 install -m 0755 "$ADDON_LIBRARY" "$PACKAGE/lib/gonhanh.so"
-install -m 0755 "$CORE_LIBRARY" "$PACKAGE/lib/libgonhanh_core.so"
+install -m 0755 "$CORE_LIBRARY" "$PACKAGE/lib/libtelex_core.so"
 install -m 0644 "$LINUX_DIR/data/gonhanh-addon.conf" "$PACKAGE/share/fcitx5/addon/gonhanh.conf"
 install -m 0644 "$LINUX_DIR/data/gonhanh.conf" "$PACKAGE/share/fcitx5/inputmethod/gonhanh.conf"
 install -m 0755 "$SCRIPT_DIR/install.sh" "$PACKAGE/install.sh"
@@ -41,7 +41,7 @@ for required in \
     gonhanh-linux/install.sh \
     gonhanh-linux/gonhanh-cli.sh \
     gonhanh-linux/lib/gonhanh.so \
-    gonhanh-linux/lib/libgonhanh_core.so \
+    gonhanh-linux/lib/libtelex_core.so \
     gonhanh-linux/share/fcitx5/addon/gonhanh.conf \
     gonhanh-linux/share/fcitx5/inputmethod/gonhanh.conf; do
     tar -tzf "$OUTPUT" "$required" >/dev/null || {

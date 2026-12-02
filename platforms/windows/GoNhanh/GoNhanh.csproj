@@ -28,9 +28,9 @@
 
   <!-- Native DLL -->
   <ItemGroup>
-    <ContentWithTargetPath Include="Native\gonhanh_core.dll">
+    <ContentWithTargetPath Include="Native\telex_core.dll">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-      <TargetPath>gonhanh_core.dll</TargetPath>
+      <TargetPath>telex_core.dll</TargetPath>
     </ContentWithTargetPath>
   </ItemGroup>
 
